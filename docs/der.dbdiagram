@@ -1,0 +1,511 @@
+{
+  "version": "2.0.0",
+  "darkMode": true,
+  "gridEnabling": false,
+  "currentViewName": null,
+  "defaultView": {
+    "detailLevel": "All",
+    "tablePositions": [
+      {
+        "name": "future_orcamento_forecast",
+        "schemaName": "public",
+        "x": 1488,
+        "y": 728
+      },
+      {
+        "name": "future_orcamento_forecast_item",
+        "schemaName": "public",
+        "x": 392,
+        "y": 288
+      },
+      {
+        "name": "future_financas_conta_contabil",
+        "schemaName": "public",
+        "x": 1160,
+        "y": 48
+      },
+      {
+        "name": "future_geral_area_negocio",
+        "schemaName": "public",
+        "x": 1544,
+        "y": 1648
+      },
+      {
+        "name": "future_geral_casa",
+        "schemaName": "public",
+        "x": 1672,
+        "y": 1376
+      },
+      {
+        "name": "future_geral_unidade_organizacional",
+        "schemaName": "public",
+        "x": 2024,
+        "y": 1792
+      },
+      {
+        "name": "future_geral_unidade_negocio",
+        "schemaName": "public",
+        "x": 1944,
+        "y": 1064
+      },
+      {
+        "name": "res_partner",
+        "schemaName": "public",
+        "x": 480,
+        "y": 1464
+      },
+      {
+        "name": "res_country",
+        "schemaName": "public",
+        "x": 1672,
+        "y": 1160
+      },
+      {
+        "name": "res_state",
+        "schemaName": "public",
+        "x": 824,
+        "y": 1536
+      },
+      {
+        "name": "res_city",
+        "schemaName": "public",
+        "x": 864,
+        "y": 952
+      },
+      {
+        "name": "future_gestao_pessoas_funcao_colaborador",
+        "schemaName": "public",
+        "x": 576,
+        "y": 1216
+      },
+      {
+        "name": "future_gestao_pessoas_headcount",
+        "schemaName": "public",
+        "x": 1696,
+        "y": 336
+      },
+      {
+        "name": "future_gestao_pessoas_headcount_item",
+        "schemaName": "public",
+        "x": 1152,
+        "y": 1016
+      },
+      {
+        "name": "future_gestao_pessoas_grupo_experiencia",
+        "schemaName": "public",
+        "x": 808,
+        "y": 224
+      },
+      {
+        "name": "future_gestao_pessoas_especialidade_area_atuacao",
+        "schemaName": "public",
+        "x": 496,
+        "y": 1896
+      },
+      {
+        "name": "future_gestao_pessoas_especialidade_grupo_atuacao",
+        "schemaName": "public",
+        "x": 2000,
+        "y": 1424
+      },
+      {
+        "name": "future_gestao_pessoas_curso_graduacao",
+        "schemaName": "public",
+        "x": 1984,
+        "y": 744
+      },
+      {
+        "name": "future_gestao_pessoas_funcao_colaborador_valor",
+        "schemaName": "public",
+        "x": 1008,
+        "y": 536
+      },
+      {
+        "name": "future_gestao_pessoas_funcao_colaborador_valor_partner",
+        "schemaName": "public",
+        "x": 48,
+        "y": 1176
+      }
+    ],
+    "tableGroupCollapseStates": [],
+    "stickyNoteLayouts": [],
+    "referencePaths": [
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "res_state",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "country_id"
+        ],
+        "secondTableName": "future_gestao_pessoas_headcount_item",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "future_gestao_pessoas_funcao_colaborador_valor",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "funcao_colaborador_valor_id"
+        ],
+        "secondTableName": "future_gestao_pessoas_funcao_colaborador_valor_partner",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "future_financas_conta_contabil",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "conta_contabil_id"
+        ],
+        "secondTableName": "future_orcamento_forecast_item",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "res_partner",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "partner_id"
+        ],
+        "secondTableName": "future_orcamento_forecast_item",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "future_gestao_pessoas_funcao_colaborador",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "funcao_colaborador_id"
+        ],
+        "secondTableName": "future_gestao_pessoas_funcao_colaborador_valor",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "future_orcamento_forecast",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "forecast_id"
+        ],
+        "secondTableName": "future_orcamento_forecast_item",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "res_partner",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "partner_id"
+        ],
+        "secondTableName": "future_gestao_pessoas_headcount_item",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "future_geral_casa",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "casa_id"
+        ],
+        "secondTableName": "future_geral_unidade_organizacional",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "future_geral_unidade_negocio",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "unidade_negocio_id"
+        ],
+        "secondTableName": "future_gestao_pessoas_headcount",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "res_partner",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "partner_id"
+        ],
+        "secondTableName": "future_gestao_pessoas_funcao_colaborador_valor_partner",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "future_geral_area_negocio",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "area_negocio_id"
+        ],
+        "secondTableName": "future_orcamento_forecast",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "future_gestao_pessoas_funcao_colaborador",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "funcao_colaborador_id"
+        ],
+        "secondTableName": "future_gestao_pessoas_headcount_item",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "future_gestao_pessoas_especialidade_area_atuacao",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "area_atuacao_id"
+        ],
+        "secondTableName": "future_gestao_pessoas_headcount_item",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "res_country",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "country_id"
+        ],
+        "secondTableName": "future_gestao_pessoas_headcount_item",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "future_geral_casa",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "casa_id"
+        ],
+        "secondTableName": "future_orcamento_forecast_item",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "future_gestao_pessoas_curso_graduacao",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "curso_graduacao_id"
+        ],
+        "secondTableName": "future_gestao_pessoas_headcount_item",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "future_gestao_pessoas_headcount",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "headcount_id"
+        ],
+        "secondTableName": "future_gestao_pessoas_headcount_item",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "future_gestao_pessoas_funcao_colaborador",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "funcao_colaborador_id"
+        ],
+        "secondTableName": "future_orcamento_forecast_item",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "res_city",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "partner_id"
+        ],
+        "secondTableName": "future_gestao_pessoas_headcount_item",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "res_state",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "state_id"
+        ],
+        "secondTableName": "res_city",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "future_geral_unidade_negocio",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "unidade_negocio_id"
+        ],
+        "secondTableName": "future_geral_area_negocio",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "future_gestao_pessoas_especialidade_grupo_atuacao",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "area_negocio_id"
+        ],
+        "secondTableName": "future_gestao_pessoas_headcount_item",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "res_country",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "country_id"
+        ],
+        "secondTableName": "res_state",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "future_gestao_pessoas_grupo_experiencia",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "grupo_experiencia_id"
+        ],
+        "secondTableName": "future_gestao_pessoas_headcount_item",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "future_geral_area_negocio",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "grupo_atuacao_id"
+        ],
+        "secondTableName": "future_gestao_pessoas_headcount_item",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      }
+    ]
+  },
+  "views": {}
+}

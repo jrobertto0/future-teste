@@ -1,0 +1,258 @@
+// Database Type: PostgreSQL
+// Project: diagrama-der-future
+
+// ==========================================
+// GROUP: Orçamento
+// ==========================================
+
+Table future_orcamento_forecast {
+  id integer [pk, increment, note: "6f82cd9a-beb7-4224-925f-1d1acc37f013"]
+  ano integer [not null]
+  cenario "char" [not null, note: "Selection: Pessimista, Realista e Otimista"]
+  fdd4d69e_920b_49da_a34d_6bba74592796 unknown [not null]
+  area_negocio_id integer [not null]
+  cenario_id integer [not null]
+  state "char" [not null, default: "Rascunho", note: "Selecion: Rascunho, Em Revisão, Aprovado, Cancelado"]
+}
+
+Table future_orcamento_forecast_item {
+  id integer [pk, note: "01e9a959-a3f3-425b-8c1e-7a3421d2befd"]
+  name "char" [not null]
+  forecast_id integer [not null]
+  funcao_colaborador_id integer
+  valor_mes_07 numeric [default: 0]
+  valor_mes_06 numeric [default: 0]
+  conta_contabil_id integer [not null]
+  tipo_item "char" [not null, note: "Selection: Receita ou Despesa"]
+  observacoes text
+  memoria_calculo text
+  valor_mes_04 numeric [default: 0]
+  valor_mes_01 numeric [default: 0]
+  valor_mes_02 numeric [default: 0]
+  valor_mes_03 numeric [default: 0]
+  valor_mes_05 numeric [default: 0]
+  valor_mes_08 numeric [default: 0]
+  valor_mes_09 numeric [default: 0]
+  valor_mes_10 numeric [default: 0]
+  valor_mes_11 numeric [default: 0]
+  valor_mes_12 numeric [default: 0]
+  valor_total numeric [default: 0]
+  casa_id integer [not null]
+  partner_id integer [default: 0]
+}
+
+// ==========================================
+// GROUP: Finanças
+// ==========================================
+
+Table future_financas_conta_contabil {
+  id integer [pk, not null]
+  codigo "char(11)" [not null]
+  name "char(255)" [not null]
+}
+
+
+// ==========================================
+// GROUP: Geral
+// ==========================================
+
+Table future_geral_area_negocio {
+  id integer [pk, increment, note: "931574f3-eaad-42ae-9548-d4b96eb70eaa"]
+  name "char(255)" [not null]
+  unidade_negocio_id integer [not null]
+  kanban_color integer
+}
+
+Table future_geral_casa {
+  id integer [pk, not null]
+  name "char" [not null]
+  kanban_color integer
+}
+
+Table future_geral_unidade_organizacional {
+  id integer [pk, not null]
+  name "char" [not null]
+  codigo "char(9)" [not null, note: "Código da Unidade Organizacional"]
+  casa_id integer [not null]
+}
+
+Table future_geral_unidade_negocio {
+  id integer [pk, not null]
+  name integer [not null]
+  kanban_color integer
+}
+
+Table res_partner {
+  id integer [pk, not null]
+  name "char(255)" [not null]
+  codigo_asana bigint
+}
+
+Table res_country {
+  id integer [pk, not null]
+  name "char(255)" [not null]
+}
+
+Table res_state {
+  id integer [pk, not null]
+  name "char(255)" [not null]
+  country_id integer [not null]
+}
+
+Table res_city {
+  id integer [pk, not null]
+  name "char(285)" [not null]
+  state_id integer [not null]
+}
+
+
+// ==========================================
+// GROUP: Gestão de Pessoas
+// ==========================================
+
+Table future_gestao_pessoas_funcao_colaborador {
+  id integer [pk, not null]
+  name "char(255)" [not null]
+}
+
+Table future_gestao_pessoas_headcount {
+  id integer [pk, not null]
+  ano integer [not null]
+  mes integer [not null]
+  state "char" [not null, note: "Selection: Rascunho, Concluido, Cancelado"]
+  unidade_negocio_id integer [not null]
+  versao integer [not null]
+}
+
+Table future_gestao_pessoas_headcount_item {
+  id integer [pk, not null]
+  name integer [not null]
+  headcount_id integer [not null]
+  partner_id integer [not null]
+  casa_id integer [not null]
+  unidade_negocio_id integer [not null]
+  area_negocio_id integer [not null]
+  city_id integer [not null]
+  data_entrada date [not null]
+  data_saida date
+  funcao_colaborador_id integer [not null]
+  grupo_experiencia_id integer [not null]
+  grau_instrucao "char" [note: "Selection: graduando, graduacao, especializacao, mestrando, mestrado, doutorando, doutorado"]
+  tipo_contrato_trabalho "char" [not null, note: "Selection: credenciado, clt, estagiario"]
+  area_atuacao_id integer [not null]
+  curso_graduacao_id integer [not null]
+  grupo_atuacao_id integer [not null]
+  country_id integer
+}
+
+Table future_gestao_pessoas_grupo_experiencia {
+  id integer [pk, not null]
+  name "char(2255)" [not null]
+  note: "Grupo de Cargos: Estagiario, Junior, Pleno, Senior, Gestão, Especialista"
+}
+
+Table future_gestao_pessoas_especialidade_area_atuacao {
+  id integer [pk, not null]
+  name "char(255)" [not null]
+  note: "Área de Atuação: Inteligencia Competitiva, Prospectiva, Mercado e Comunicação, Produto, Projetos"
+}
+
+Table future_gestao_pessoas_especialidade_grupo_atuacao {
+  id integer [pk, not null]
+  name "char(258)" [not null]
+}
+
+Table future_gestao_pessoas_curso_graduacao {
+  id integer [pk, not null]
+  name "char(255)" [not null]
+}
+
+Table future_gestao_pessoas_funcao_colaborador_valor {
+  id integer [pk, not null]
+  funcao_colaborador_id integer [not null]
+  codigo "char(9)" [not null]
+  ano_edital integer [not null]
+  valor decimal(12,2) [not null]
+  vigencia_inicial date [not null]
+  vigencia_final date [not null]
+  active "boolean" [not null, default: 0]
+  name "char(255)" [not null]
+}
+
+Table future_gestao_pessoas_funcao_colaborador_valor_partner {
+  id integer [pk, not null]
+  partner_id integer [not null]
+  data_inicial date [not null]
+  data_final date [not null]
+  funcao_colaborador_valor_id integer [not null]
+  active "boolean" [not null, default: 0]
+  name "char(255)" [not null]
+}
+
+
+// ==========================================
+// RELATIONSHIPS (CONSTRAINTS)
+// ==========================================
+
+Ref: res_state.id < future_gestao_pessoas_headcount_item.country_id [update: restrict, delete: restrict]
+Ref: future_gestao_pessoas_funcao_colaborador_valor.id < future_gestao_pessoas_funcao_colaborador_valor_partner.funcao_colaborador_valor_id [update: restrict, delete: restrict]
+Ref: future_financas_conta_contabil.id < future_orcamento_forecast_item.conta_contabil_id [update: restrict, delete: restrict]
+Ref: res_partner.id < future_orcamento_forecast_item.partner_id [update: restrict, delete: restrict]
+Ref: future_gestao_pessoas_funcao_colaborador.id < future_gestao_pessoas_funcao_colaborador_valor.funcao_colaborador_id [update: restrict, delete: restrict]
+Ref: future_orcamento_forecast.id < future_orcamento_forecast_item.forecast_id [update: restrict, delete: cascade]
+Ref: res_partner.id < future_gestao_pessoas_headcount_item.partner_id [update: restrict, delete: restrict]
+Ref: future_geral_casa.id < future_geral_unidade_organizacional.casa_id [update: restrict, delete: restrict]
+Ref: future_geral_unidade_negocio.id < future_gestao_pessoas_headcount.unidade_negocio_id [update: restrict, delete: restrict]
+Ref: res_partner.id < future_gestao_pessoas_funcao_colaborador_valor_partner.partner_id [update: restrict, delete: restrict]
+Ref: future_geral_area_negocio.id < future_orcamento_forecast.area_negocio_id [update: restrict, delete: restrict]
+Ref: future_gestao_pessoas_funcao_colaborador.id < future_gestao_pessoas_headcount_item.funcao_colaborador_id [update: restrict, delete: restrict]
+Ref: future_gestao_pessoas_especialidade_area_atuacao.id < future_gestao_pessoas_headcount_item.area_atuacao_id [update: restrict, delete: restrict]
+Ref: res_country.id < future_gestao_pessoas_headcount_item.country_id [update: restrict, delete: restrict]
+Ref: future_geral_casa.id < future_orcamento_forecast_item.casa_id [update: restrict, delete: restrict]
+Ref: future_gestao_pessoas_curso_graduacao.id < future_gestao_pessoas_headcount_item.curso_graduacao_id [update: restrict, delete: restrict]
+Ref: future_gestao_pessoas_headcount.id < future_gestao_pessoas_headcount_item.headcount_id [update: restrict, delete: cascade]
+Ref: future_gestao_pessoas_funcao_colaborador.id < future_orcamento_forecast_item.funcao_colaborador_id [update: restrict, delete: restrict]
+Ref: res_city.id < future_gestao_pessoas_headcount_item.partner_id [update: restrict, delete: restrict]
+Ref: res_state.id < res_city.state_id [update: restrict, delete: restrict]
+Ref: future_geral_unidade_negocio.id < future_geral_area_negocio.unidade_negocio_id [update: restrict, delete: restrict]
+Ref: future_gestao_pessoas_especialidade_grupo_atuacao.id < future_gestao_pessoas_headcount_item.area_negocio_id [update: restrict, delete: restrict]
+Ref: res_country.id < res_state.country_id [update: restrict, delete: restrict]
+Ref: future_gestao_pessoas_grupo_experiencia.id < future_gestao_pessoas_headcount_item.grupo_experiencia_id [update: restrict, delete: restrict]
+Ref: future_geral_area_negocio.id < future_gestao_pessoas_headcount_item.grupo_atuacao_id [update: restrict, delete: restrict]
+
+
+// ==========================================
+// VISUAL BUCKETS (TableGroups)
+// ==========================================
+
+TableGroup Orcamento {
+  future_orcamento_forecast
+  future_orcamento_forecast_item
+}
+
+TableGroup Financas {
+  future_financas_conta_contabil
+}
+
+TableGroup Geral {
+  future_geral_area_negocio
+  future_geral_casa
+  future_geral_unidade_organizacional
+  future_geral_unidade_negocio
+  res_partner
+  res_country
+  res_state
+  res_city
+}
+
+TableGroup Gestao_de_Pessoas {
+  future_gestao_pessoas_funcao_colaborador
+  future_gestao_pessoas_headcount
+  future_gestao_pessoas_headcount_item
+  future_gestao_pessoas_grupo_experiencia
+  future_gestao_pessoas_especialidade_area_atuacao
+  future_gestao_pessoas_especialidade_grupo_atuacao
+  future_gestao_pessoas_curso_graduacao
+  future_gestao_pessoas_funcao_colaborador_valor
+  future_gestao_pessoas_funcao_colaborador_valor_partner
+}
