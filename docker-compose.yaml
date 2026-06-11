@@ -5,6 +5,7 @@ networks:
 
 services:
 
+
   odoo_webserver:
     container_name: odoo_webserver
     deploy:
@@ -36,7 +37,7 @@ services:
     expose:
       - "8069"
     ports:
-      - 8069:8069     # odoo webserver
+      - 8070:8069     # odoo webserver (host:container)
       - 8071:8071     # odoo rpc
       - 8072:8072     # odoo longpolling
     environment:
